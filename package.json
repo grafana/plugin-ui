@@ -160,7 +160,7 @@
     "@grafana/data": "^13.0.0",
     "@grafana/e2e-selectors": "^13.0.0",
     "@grafana/runtime": "^13.0.0",
-    "@grafana/ui": "^13.0.0",
+    "@grafana/ui": "^13.0.0 || ^100.0.0",
     "@testing-library/jest-dom": "^7.0.0",
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^14.6.1",
