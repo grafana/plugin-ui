@@ -3,7 +3,7 @@
 // whose keywords overlap a custom rule's is skipped, so the custom pattern wins
 // over gitleaks' file-oriented version of the same secret.
 //
-// The TOML is compiled ahead of time by `yarn gen:secret-rules`, so no TOML
+// The TOML is compiled ahead of time by `npm run gen:secret-rules`, so no TOML
 // parser is bundled. Edit the `.toml` files, then re-run the generator.
 import { CUSTOM_RULES, GITLEAKS_RULES, type SecretRule } from '../../rules/rules.generated';
 import type { SecretConfidence } from './types';
