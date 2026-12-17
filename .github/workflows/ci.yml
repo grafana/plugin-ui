@@ -14,13 +14,13 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: '.nvmrc'
-          cache: 'yarn'
-      - run: yarn install --immutable
-      - run: yarn spellcheck
-      - run: yarn lint
-      - run: yarn typecheck
-      - run: yarn test:ci
-      - run: yarn build
-      - run: yarn storybook:build
-      - run: yarn verify-types
-      - run: yarn verify-packagejson
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run spellcheck
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test:ci
+      - run: npm run build
+      - run: npm run storybook:build
+      - run: npm run verify-types
+      - run: npm run verify-packagejson

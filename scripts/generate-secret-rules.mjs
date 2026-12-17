@@ -6,7 +6,7 @@
 // ahead of time, and emitted as data in `rules.generated.ts`, which is checked
 // in and imported like any other module.
 //
-// Run with `yarn gen:secret-rules` after editing either TOML file.
+// Run with `npm run gen:secret-rules` after editing either TOML file.
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
