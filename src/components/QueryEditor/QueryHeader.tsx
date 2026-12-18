@@ -3,11 +3,10 @@ import { useCopyToClipboard } from 'react-use';
 
 import { type SelectableValue } from '@grafana/data';
 
-import { ConfirmModal } from './ConfirmModal';
 import { DatasetSelector } from './DatasetSelector';
 import { CatalogSelector } from './CatalogSelector';
 import { TableSelector } from './TableSelector';
-import { InlineSwitch, RadioButtonGroup } from '@grafana/ui';
+import { ConfirmModal, InlineSwitch, RadioButtonGroup } from '@grafana/ui';
 import { EditorField } from './EditorField';
 import { EditorHeader } from './EditorHeader';
 import { EditorRow } from './EditorRow';
@@ -208,7 +207,27 @@ export function QueryHeader({
 
         <ConfirmModal
           isOpen={showConfirm}
-          onCopy={() => {
+          title="Warning"
+          body={
+            <>
+              <p>
+                Builder mode does not display changes made in code. The query builder will display the last changes you
+                made in builder mode.
+              </p>
+              <p>Do you want to copy your code to the clipboard?</p>
+            </>
+          }
+          confirmText="Discard and switch"
+          alternativeText="Copy and switch"
+          onConfirm={() => {
+            setShowConfirm(false);
+            onChange({
+              ...query,
+              rawSql: toRawSql(query),
+              editorMode: EditorMode.Builder,
+            });
+          }}
+          onAlternative={() => {
             setShowConfirm(false);
             copyToClipboard(query.rawSql!);
             onChange({
@@ -217,15 +236,7 @@ export function QueryHeader({
               editorMode: EditorMode.Builder,
             });
           }}
-          onDiscard={() => {
-            setShowConfirm(false);
-            onChange({
-              ...query,
-              rawSql: toRawSql(query),
-              editorMode: EditorMode.Builder,
-            });
-          }}
-          onCancel={() => setShowConfirm(false)}
+          onDismiss={() => setShowConfirm(false)}
         />
       </EditorHeader>
 

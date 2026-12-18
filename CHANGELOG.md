@@ -1,6 +1,7 @@
 # Change Log
 
 ## Unreleased
+- `DatePicker` and `DatePickerProps` now use Grafana UI's `DatePicker`, wrapped so the calendar popup keeps its previous width and overlay placement.
 - Deprecate `DatePickerWithInput`, `DatePickerWithInputProps`, and `formatDate` in favor of `DatePickerWithInput` from `@grafana/ui`.
 
 ## v0.18.0 - 2026-11-10
