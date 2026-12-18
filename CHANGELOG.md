@@ -1,5 +1,8 @@
 # Change Log
 
+## Unreleased
+- `DatePicker` and `DatePickerProps` now re-export Grafana UI's `DatePicker`.
+
 ## v0.18.0 - 2026-11-10
 - **Breaking:** `DataSourcePicker` now resolves data sources asynchronously through `@grafana/plugin-compat` instead of the sync `getDataSourceSrv()`, and works on hosts with or without the async data source APIs. It is a function component, so the `dataSourceSrv` field, `getDataSourceOptions()` and the `State` type are gone, and it shows loading and invalid states.
 - **Breaking:** `DataSourcePicker`'s `onChange` now receives the selected data source's list item (`uid`, `name`, `type`, `meta`) instead of the full `DataSourceInstanceSettings`. If you need fields like `jsonData`, call `getDataSourceInstanceSettings(ds.uid)` from `@grafana/plugin-compat`.

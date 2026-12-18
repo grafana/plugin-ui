@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { DatePicker } from './DatePicker';
-import { Button } from '@grafana/ui';
+import { Button, DatePicker } from '@grafana/ui';
 
 export default {
   title: 'Components/DatePicker',
