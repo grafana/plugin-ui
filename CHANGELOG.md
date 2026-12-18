@@ -2,6 +2,7 @@
 
 ## Unreleased
 - `DatePicker` and `DatePickerProps` now use Grafana UI's `DatePicker`, wrapped so the calendar popup keeps its previous width and overlay placement.
+- Deprecate `DatePickerWithInput`, `DatePickerWithInputProps`, and `formatDate` in favor of `DatePickerWithInput` from `@grafana/ui`.
 
 ## v0.18.0 - 2026-11-10
 - **Breaking:** `DataSourcePicker` now resolves data sources asynchronously through `@grafana/plugin-compat` instead of the sync `getDataSourceSrv()`, and works on hosts with or without the async data source APIs. It is a function component, so the `dataSourceSrv` field, `getDataSourceOptions()` and the `State` type are gone, and it shows loading and invalid states.
