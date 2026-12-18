@@ -7,13 +7,12 @@ import { ConfirmModal } from './ConfirmModal';
 import { DatasetSelector } from './DatasetSelector';
 import { CatalogSelector } from './CatalogSelector';
 import { TableSelector } from './TableSelector';
-import { InlineSwitch, RadioButtonGroup } from '@grafana/ui';
+import { InlineSwitch, RadioButtonGroup, Space } from '@grafana/ui';
 import { EditorField } from './EditorField';
 import { EditorHeader } from './EditorHeader';
 import { EditorRow } from './EditorRow';
 import { FlexItem } from './FlexItem';
 import { InlineSelect } from './InlineSelect';
-import { Space } from './Space';
 import { RunQueryButton } from './RunQueryButton';
 import {
   type DB,
