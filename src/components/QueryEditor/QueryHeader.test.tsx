@@ -66,10 +66,6 @@ jest.mock('./RunQueryButton', () => ({
   ),
 }));
 
-jest.mock('./ConfirmModal', () => ({
-  ConfirmModal: ({ isOpen }: any) => (isOpen ? <div data-testid="confirm-modal">Confirm Modal</div> : null),
-}));
-
 const mockDB: DB = {
   datasets: jest.fn().mockResolvedValue(['dataset1', 'schema1', 'schema2']), // Returns datasets or schemas based on context
   catalogs: jest.fn().mockResolvedValue(['catalog1', 'catalog2']),
