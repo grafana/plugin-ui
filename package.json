@@ -154,7 +154,7 @@
     "smol-toml": "1.9.1",
     "storybook": "10.6.2",
     "ts-node": "10.9.2",
-    "typescript": "5.9.3"
+    "typescript": "6.0.3"
   },
   "peerDependencies": {
     "@grafana/data": "^13.0.0",
