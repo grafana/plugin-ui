@@ -116,6 +116,17 @@ describe('DataSourcePicker', () => {
     expect(screen.getAllByRole('option').map((o) => o.textContent)).toEqual(['Prometheus', 'Loki']);
   });
 
+  it('shows a signature badge next to an unsigned data source in the menu', () => {
+    const unsigned = listItem('unsigned-uid', 'Unsigned');
+    unsigned.meta = { ...unsigned.meta, signature: 'missing' } as unknown as DataSourceListItem['meta'];
+    useListMock.mockReturnValue({ isLoading: false, items: [prometheus, unsigned] });
+    render(<DataSourcePicker current="prom-uid" onChange={jest.fn()} />);
+
+    openMenu(screen.getByRole('combobox'));
+
+    expect(screen.getByText('Missing signature')).toBeInTheDocument();
+  });
+
   it('shows a loading state while the list is loading', () => {
     useListMock.mockReturnValue({ isLoading: true, items: [] });
     render(<DataSourcePicker current="prom-uid" onChange={jest.fn()} />);

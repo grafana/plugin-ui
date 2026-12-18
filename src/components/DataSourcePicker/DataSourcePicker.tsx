@@ -1,9 +1,9 @@
 import React from 'react';
-import { Stack, Select } from '@grafana/ui';
+import { PluginSignatureBadge, Stack, Select } from '@grafana/ui';
 import { type DataSourceInstanceSettings, type SelectableValue } from '@grafana/data';
 import { selectors } from '@grafana/e2e-selectors';
 import { useDataSourceInstanceList, useDataSourceInstanceListItem } from '@grafana/plugin-compat/datasources';
-import { isUnsignedPluginSignature, PluginSignatureBadge } from '../Plugins/PluginSignatureBadge';
+import { isUnsignedPluginSignature } from '../Plugins/PluginSignatureBadge';
 
 export interface Props {
   // Mirrors `DataSourceInstanceListItem` instead of importing it: `@grafana/data` only exports it from 13.3,
