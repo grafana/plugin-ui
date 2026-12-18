@@ -1,3 +1,4 @@
+import { Space } from '@grafana/ui';
 import React, { useCallback, useEffect, useState } from 'react';
 import { useAsync } from 'react-use';
 
@@ -12,7 +13,6 @@ import { RawEditor } from './query-editor-raw/RawEditor';
 import { VisualEditor } from './visual-query-builder/VisualEditor';
 
 import { type SqlDatasource } from '../../datasource/SqlDatasource';
-import { Space } from './Space';
 import type { SqlLanguage } from 'sql-formatter';
 
 interface Props extends QueryEditorProps<SqlDatasource, SQLQuery, SQLOptions> {
