@@ -1,5 +1,6 @@
 import React, { type ComponentProps, useState } from 'react';
-import { DatePicker, Input } from '@grafana/ui';
+import { Input } from '@grafana/ui';
+import { DatePicker } from '../DatePicker/DatePicker';
 import { getStyles } from './styles';
 import { cx } from '@emotion/css';
 
