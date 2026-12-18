@@ -1,54 +1,27 @@
 import React, { memo } from 'react';
-import Calendar from 'react-calendar';
-import { useTheme2, ClickOutsideWrapper, Icon } from '@grafana/ui';
-import { getStyles, getBodyStyles } from './styles';
+import { css } from '@emotion/css';
+import { DatePicker as GrafanaUIDatePicker, type DatePickerProps } from '@grafana/ui';
 
-export interface DatePickerProps {
-  isOpen?: boolean;
-  onClose: () => void;
-  onChange: (value: Date) => void;
-  value?: Date;
-}
+export type { DatePickerProps };
 
-export const DatePicker = memo<DatePickerProps>((props) => {
-  const theme = useTheme2();
-  const styles = getStyles(theme);
-  const { isOpen, onClose } = props;
-
-  if (!isOpen) {
-    return null;
-  }
-
-  return (
-    <ClickOutsideWrapper useCapture={true} includeButtonPress={false} onClick={onClose}>
-      <div className={styles.modal} data-testid="date-picker">
-        <Body {...props} />
-      </div>
-    </ClickOutsideWrapper>
-  );
+/**
+ * Grafana UI's `DatePicker` draws the popup background, border and shadow on its wrapper, which is a
+ * block in normal flow, so the popup stretches to the container width and pushes content below it down.
+ * The local `DatePicker` this replaces drew them on the calendar itself, which was `position: fixed` and
+ * 268px wide. This wrapper takes the popup out of flow and shrinks it to the calendar again.
+ */
+const popupStyles = css({
+  display: 'contents',
+  '[data-testid="date-picker"]': {
+    position: 'fixed',
+    width: 'fit-content',
+  },
 });
+
+export const DatePicker = memo<DatePickerProps>((props) => (
+  <div className={popupStyles}>
+    <GrafanaUIDatePicker {...props} />
+  </div>
+));
 
 DatePicker.displayName = 'DatePicker';
-
-const Body = memo<DatePickerProps>(({ value, onChange }) => {
-  const theme = useTheme2();
-  const styles = getBodyStyles(theme);
-
-  return (
-    <Calendar
-      className={styles.body}
-      tileClassName={styles.title}
-      value={value || new Date()}
-      nextLabel={<Icon name="angle-right" />}
-      prevLabel={<Icon name="angle-left" />}
-      onChange={(ev: any) => {
-        if (!Array.isArray(ev)) {
-          onChange(ev);
-        }
-      }}
-      locale="en"
-    />
-  );
-});
-
-Body.displayName = 'Body';
