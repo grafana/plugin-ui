@@ -190,7 +190,7 @@ cases like `const password = 'hunter2'` where the value alone looks ordinary.
 
 ## Contributing
 
-Neither TOML file is imported at runtime. `yarn gen:secret-rules` parses both and
+Neither TOML file is imported at runtime. `npm run gen:secret-rules` parses both and
 writes [`rules/rules.generated.ts`](./rules/rules.generated.ts), which is checked
 in and is what the detectors import. After editing either `.toml`, re-run the
 generator and commit the result.

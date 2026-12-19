@@ -6,7 +6,7 @@
     "dist/**",
     "compiled/",
     "storybook-static/**",
-    "yarn.lock",
+    "package-lock.json",
     "*.test.{ts,tsx}",
     "staticRegistry.ts",
     "*.schema.json",
@@ -15,8 +15,6 @@
     "*.test.{ts,tsx}",
     "*.stories.tsx",
     "*.d.ts",
-    ".yarn/**",
-    ".yarnrc.yml",
     ".gitignore",
     ".storybook"
   ],
