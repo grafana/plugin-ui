@@ -7,10 +7,6 @@ import json from '@rollup/plugin-json';
 import esbuild from 'rollup-plugin-esbuild';
 import { nodeExternals } from 'rollup-plugin-node-externals';
 
-if (!process.env.PROJECT_CWD) {
-  throw new Error('PROJECT_CWD is not defined');
-}
-
 const rq = createRequire(import.meta.url);
 const pkg = rq('./package.json');
 
@@ -47,7 +43,7 @@ export default [
         sourcemap: true,
         dir: path.dirname(pkg.module),
         preserveModules: true,
-        preserveModulesRoot: path.join(process.env.PROJECT_CWD, 'src'),
+        preserveModulesRoot: path.join(import.meta.dirname, 'src'),
         ...legacyOutputDefaults,
       },
     ],

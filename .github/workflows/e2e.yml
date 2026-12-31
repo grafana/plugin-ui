@@ -40,15 +40,13 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: '.nvmrc'
-          cache: 'yarn'
+          cache: 'npm'
 
       # 1. Build the library and pack it exactly as consumers receive it from
-      #    the registry. Use `npm pack`, NOT `yarn pack`: Yarn Berry strips
-      #    nested node_modules on pack, which drops the ESM build's vendored
-      #    deps (dist/esm/node_modules/*) and breaks ESM consumers of the heavy
-      #    components. npm keeps them, matching how the package is published.
-      - run: yarn install --immutable
-      - run: yarn build
+      #    the registry. `npm pack` keeps the ESM build's vendored deps
+      #    (dist/esm/node_modules/*), matching how the package is published.
+      - run: npm ci
+      - run: npm run build
       - run: |
           npm pack
           mv grafana-plugin-ui-*.tgz plugin-ui.tgz
