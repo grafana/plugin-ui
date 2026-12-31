@@ -181,7 +181,7 @@
     "node": ">=24",
     "npm": ">=11.16.0"
   },
-  "packageManager": "npm@11.21.3",
+  "packageManager": "npm@12.2.3",
   "overrides": {
     "undici": "8.12.3",
     "dompurify": "3.4.17",
